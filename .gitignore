@@ -1,0 +1,19 @@
+# Runtime output
+YT_Downloads/
+logs/
+temp/
+__pycache__/
+*.pyc
+
+# Private cookies/session files
+config/cookies.txt
+
+# Bundled binaries and release artifacts
+*.exe
+*.zip
+*.7z
+
+# PyInstaller output
+build/
+dist/
+*.spec

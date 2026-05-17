@@ -1,0 +1,15 @@
+{
+  "default_video_quality": "bestvideo+bestaudio/best",
+  "audio_format": "mp3",
+  "audio_quality": "0",
+  "subtitle_languages": "en,hi",
+  "write_archive": true,
+  "use_aria2c_if_available": false,
+  "retries": 10,
+  "fragment_retries": 10,
+  "socket_timeout": 30,
+  "embed_thumbnail_for_audio": true,
+  "restrict_filenames": false,
+  "cookies_file": "config/cookies.txt",
+  "cookies_from_browser": ""
+}

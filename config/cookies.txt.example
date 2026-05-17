@@ -1,0 +1,7 @@
+# Optional cookies file placeholder.
+# If YouTube shows "Sign in to confirm you're not a bot" or HTTP 429,
+# export browser cookies in Netscape cookies.txt format and save them as:
+#
+#   config\cookies.txt
+#
+# Do not share the real cookies.txt file.
