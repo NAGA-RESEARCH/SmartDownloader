@@ -1,115 +1,89 @@
-# Naga Labs Portable Smart YT-DLP Downloader Suite
+# SmartDownloader — Portable YT-DLP Downloader Suite
 
-Portable terminal downloader based on the project architecture document.
+A portable Windows terminal downloader built by **NAGA Research** around `yt-dlp`, `ffmpeg`, and optional `aria2c`, designed to run from its own folder without depending on system `PATH` or global installs.
 
-## Folder Philosophy
+[![Release v1.0.0](https://img.shields.io/badge/Release-v1.0.0-111111?style=for-the-badge)](https://github.com/NAGA-RESEARCH/SmartDownloader/releases/tag/v1.0.0)
+[![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-blue?style=for-the-badge)](https://www.python.org/)
+[![Maintained by NAGA RESEARCH](https://img.shields.io/badge/Maintained%20by-NAGA%20RESEARCH-111111)](https://github.com/NAGA-RESEARCH)
 
-This app is designed to run from its own folder without depending on system `PATH` or global installs.
+---
 
-Required executable:
+## Features
 
-- `yt-dlp.exe`
+- **Standard, 1080p & 4K Video Downloads:** Clean quality selection with `yt-dlp` and `ffmpeg` muxing.
+- **MP3 Audio Extraction:** Automatic audio extraction with embedded thumbnails (`embed_thumbnail_for_audio`).
+- **Playlists, Subtitles & Thumbnails:** Dedicated download modes for playlists, `en,hi` subtitles, thumbnails, and combined media.
+- **Format Information Viewer:** Inspect available video/audio streams before downloading.
+- **Download Archive & Logs:** Tracks completed downloads in `YT_Downloads/archive.txt` plus `logs/history.log` and `logs/errors.log`.
+- **Portable Folder Philosophy:** Runs self-contained beside `yt-dlp.exe`, `ffmpeg.exe`, `ffprobe.exe`, and optional `aria2c.exe`.
 
-Recommended executables:
+---
 
-- `ffmpeg.exe`
-- `ffprobe.exe`
+## Quick Start
 
-Optional executable:
+### Option 1: Portable Release
+Download the latest release from [Releases](https://github.com/NAGA-RESEARCH/SmartDownloader/releases) and run `SmartDownloader.exe` (or double-click `run.bat`).
 
-- `aria2c.exe`
-
-Place these files directly beside `smart.py`.
-
-`aria2c.exe` is installed as an optional tool, but it is disabled by default in `config\settings.json` because some YouTube/Googlevideo links can timeout when split across parallel connections.
-
-## Run
-
-For the portable release, run:
-
-```powershell
-SmartDownloader.exe
-```
-
-You can also double-click `SmartDownloader.exe` or `run.bat`.
-
-For source/development mode:
+### Option 2: From Source (Windows PowerShell)
 
 ```powershell
-cd F:\naga_labs\portable_downloader
+git clone https://github.com/NAGA-RESEARCH/SmartDownloader.git
+cd SmartDownloader
+.\install_dependencies.ps1
+.\check_dependencies.ps1
 python smart.py
 ```
 
-## Install Dependencies
-
-Run this from PowerShell:
-
-```powershell
-cd F:\naga_labs\portable_downloader
-.\install_dependencies.ps1
-```
-
-To include optional parallel downloading support:
+To include optional `aria2c` parallel downloading support:
 
 ```powershell
 .\install_dependencies.ps1 -IncludeAria2
 ```
 
-Then verify:
+> `aria2c.exe` is disabled by default in `config/settings.json` (`"use_aria2c_if_available": false`) because some googlevideo streams time out across split connections.
 
-```powershell
-.\check_dependencies.ps1
-```
+Dependency sources used by `install_dependencies.ps1`:
+- `yt-dlp`: https://github.com/yt-dlp/yt-dlp/releases
+- `ffmpeg` / `ffprobe`: https://www.gyan.dev/ffmpeg/builds/
+- `aria2`: https://aria2.org/
 
-Sources used by the installer:
+---
 
-- yt-dlp official GitHub releases: https://github.com/yt-dlp/yt-dlp/releases
-- FFmpeg Windows builds by gyan.dev: https://www.gyan.dev/ffmpeg/builds/
-- aria2 official/GitHub releases: https://aria2.org/
+## Output Structure
 
-## Current Features
+- `YT_Downloads/Videos`
+- `YT_Downloads/Audio`
+- `YT_Downloads/Playlists`
+- `YT_Downloads/Thumbnails`
+- `YT_Downloads/Subtitles`
+- `logs/history.log` & `logs/errors.log`
 
-- Standard video download
-- MP3 audio extraction
-- Playlist download
-- Thumbnail download
-- Subtitle download
-- Combined media download
-- 1080p mode
-- 4K mode
-- Format information viewer
-- Dynamic path handling
-- Download archive tracking
-- History and error logs
+---
 
-## Output Folders
+## Configuration (`config/settings.json`)
 
-- `YT_Downloads\Videos`
-- `YT_Downloads\Audio`
-- `YT_Downloads\Playlists`
-- `YT_Downloads\Thumbnails`
-- `YT_Downloads\Subtitles`
+| Key | Default | Purpose |
+|-----|---------|---------|
+| `default_video_quality` | `bestvideo+bestaudio/best` | Default `yt-dlp` format selector |
+| `audio_format` | `mp3` | Output format for audio extraction |
+| `subtitle_languages` | `en,hi` | Default subtitle languages |
+| `write_archive` | `true` | Skip already-downloaded URLs via `archive.txt` |
+| `use_aria2c_if_available` | `false` | Enable `aria2c` external downloader |
+| `retries` / `fragment_retries` | `10` | Automatic retry count |
+| `cookies_file` | `config/cookies.txt` | Netscape cookies file path |
+| `cookies_from_browser` | `""` | Browser name (e.g. `"chrome"`) when not using `cookies.txt` |
 
-Logs are stored in `logs`.
+---
 
 ## YouTube Bot / 429 Errors
 
-If YouTube shows `HTTP Error 429` or `Sign in to confirm you're not a bot`, use cookies.
+If YouTube shows `HTTP Error 429` or `Sign in to confirm you're not a bot`:
 
-Portable option:
+1. **Portable cookies file:** Export cookies in Netscape format to `config/cookies.txt` and re-run `SmartDownloader.exe`.
+2. **Browser cookies:** Set `"cookies_from_browser": "chrome"` (or your browser) in `config/settings.json` and leave `cookies_file` unused.
 
-1. Export YouTube/browser cookies as Netscape `cookies.txt`.
-2. Save it as `config\cookies.txt`.
-3. Run `SmartDownloader.exe` again.
+> Never share your `cookies.txt` file — it contains session credentials.
 
-Current-PC option:
+---
 
-Edit `config\settings.json` and set `cookies_from_browser` to one browser name, for example:
-
-```json
-"cookies_from_browser": "chrome"
-```
-
-Leave `cookies_from_browser` empty when using `config\cookies.txt`.
-
-Do not share your cookies file. It can contain login/session access.
+Maintained by **[NAGA Research](https://github.com/NAGA-RESEARCH)**.
